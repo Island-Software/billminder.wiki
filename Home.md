@@ -2,14 +2,14 @@
 
 ## Setup and configuration on Linux VM
 ## Postgres
-#### Installation
+#### 1. Installation
 ```bash
 sudo apt-get update
 ```
 ```bash
 sudo apt install postgresql
 ```
-#### Configuration to allow remote connections
+#### 2. Configuration to allow remote connections
 ```bash
 sudo vim /etc/postgresql/16/main/postgresql.conf
 ```
@@ -19,15 +19,14 @@ sudo vim /etc/postgresql/16/main/pg_hba.conf
 ```
 At the end of the file add -> `host    all     all     0.0.0.0/0       md5`  
 
-Important: **_Verify that the security group on AWS/Azure has the port 5432 open_**
-
-#### Database user
+#### 3. Database user
 ```sql
 CREATE ROLE billminder_user WITH 
 LOGIN
 PASSWORD '<password>'
 CREATEDB;
 ```
+Important: **_Verify that the security group on AWS/Azure has the port 5432 open_**
 
 ## Nginx
 ```
