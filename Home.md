@@ -50,3 +50,11 @@ EnvironmentFile=/etc/billminder-api.env
 [Install]
 WantedBy=multi-user.target
 ```
+Reload configuration
+```
+sudo systemctl daemon-reexec
+```
+View application logs
+```
+sudo journalctl -u billminder-api -f
+```
