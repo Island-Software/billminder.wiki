@@ -1,7 +1,7 @@
 # Billminder
 
 ## Setup and configuration on Linux VM
-### Postgres
+## Postgres
 #### Installation
 ```bash
 sudo apt-get update
@@ -21,14 +21,14 @@ At the end of the file add -> `host    all     all     0.0.0.0/0       md5`
 
 Important: **_Verify that the security group on AWS/Azure has the port 5432 open_**
 
-### Nginx
+## Nginx
 ```
 sudo apt install nginx
 ```
 
 TODO: Certbot installation
 
-### Systemd service unit
+## Systemd service unit
 ```bash
 sudo touch /etc/systemd/system/billminder-api.service
 ```
