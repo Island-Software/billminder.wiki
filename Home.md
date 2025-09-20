@@ -21,6 +21,14 @@ At the end of the file add -> `host    all     all     0.0.0.0/0       md5`
 
 Important: **_Verify that the security group on AWS/Azure has the port 5432 open_**
 
+#### Database user
+```sql
+CREATE ROLE billminder_user WITH 
+LOGIN
+PASSWORD '<password>'
+CREATEDB;
+```
+
 ## Nginx
 ```
 sudo apt install nginx
