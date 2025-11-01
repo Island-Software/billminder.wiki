@@ -43,7 +43,8 @@ Important: **_Verify that the security group on AWS/Azure has the port 5432 open
 sudo apt install nginx
 ```
 
-TODO: Certbot installation
+### Certbot installation
+Instructions on https://certbot.eff.org/instructions?ws=nginx&os=snap
 
 ## Systemd service unit
 ```bash
