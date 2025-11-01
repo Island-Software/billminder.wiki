@@ -46,6 +46,53 @@ sudo apt install nginx
 ### Certbot installation
 Instructions on https://certbot.eff.org/instructions?ws=nginx&os=snap
 
+After running certbot, change default (or any other name) site configuration to be like this:
+```nginx
+server {
+    server_name billminder.com.br;
+
+    root /var/www/html/billminder-app;
+    index index.html index.htm;
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+
+    # Optional: log files
+    access_log /var/log/nginx/billminder_access.log;
+    error_log  /var/log/nginx/billminder_error.log;
+
+    listen 443 ssl; # managed by Certbot
+    ssl_certificate /etc/letsencrypt/live/billminder.com.br/fullchain.pem; # managed by Certbot
+    ssl_certificate_key /etc/letsencrypt/live/billminder.com.br/privkey.pem; # managed by Certbot
+    include /etc/letsencrypt/options-ssl-nginx.conf; # managed by Certbot
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem; # managed by Certbot
+
+    location /api {
+        proxy_pass         http://localhost:5000;
+        proxy_http_version 1.1;
+        proxy_set_header   Upgrade $http_upgrade;
+        proxy_set_header   Connection keep-alive;
+        proxy_set_header   Host $host;
+        proxy_cache_bypass $http_upgrade;
+        proxy_set_header   X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header   X-Forwarded-Proto $scheme;
+    }
+}
+server {
+    if ($host = billminder.com.br) {
+        return 301 https://$host$request_uri;
+    } # managed by Certbot
+
+
+    listen 80;
+    server_name billminder.com.br;
+    return 404; # managed by Certbot
+
+
+}
+```
+
 ## Systemd service unit
 ```bash
 sudo touch /etc/systemd/system/billminder-api.service
