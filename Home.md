@@ -24,7 +24,7 @@ sudo vim /etc/postgresql/16/main/pg_hba.conf
 ```
 At the end of the file add -> `host    all     all     0.0.0.0/0       md5`  
 
-### 3. Database user
+### 3. Configure database user
 Login with postgresql user:
 ```bash
 sudo -u postgres psql
